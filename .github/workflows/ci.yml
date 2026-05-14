@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: "Node ${{ matrix.node-version }}"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ["20", "22"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+  pack:
+    name: "npm pack check"
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - run: npm ci
+
+      - name: Dry-run pack and verify contents
+        run: |
+          npm pack --dry-run 2>&1 | tee pack-output.txt
+          # Verify key files are included
+          grep -q "bin/mqtt-fault-router.js" pack-output.txt
+          grep -q "src/config.js"            pack-output.txt
+          grep -q "src/db.js"                pack-output.txt
+          grep -q "src/enricher.js"          pack-output.txt
+          grep -q "src/formatter.js"         pack-output.txt
+          grep -q "src/notifier.js"          pack-output.txt
+          grep -q "src/seed.js"              pack-output.txt
+          grep -q "src/subscriber.js"        pack-output.txt
+          echo "Pack contents OK"
+          # Verify test files are NOT included
+          if grep -q "test/" pack-output.txt; then
+            echo "ERROR: test/ directory found in package"
+            exit 1
+          fi

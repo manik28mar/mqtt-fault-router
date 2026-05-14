@@ -1,0 +1,26 @@
+node_modules/
+*.log
+npm-debug.log*
+
+# Build / pack artifacts
+*.tgz
+dist/
+
+# SQLite databases (user data)
+*.db
+*.db-shm
+*.db-wal
+
+# Config with secrets
+fault-router.yaml
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/

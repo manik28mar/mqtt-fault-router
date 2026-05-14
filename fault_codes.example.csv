@@ -1,0 +1,13 @@
+code,description,severity,responsible_tech
+TEMP_HIGH,Temperature exceeds maximum threshold,critical,Alice Chen
+TEMP_LOW,Temperature below minimum threshold,warning,Alice Chen
+PRESS_HIGH,Pressure exceeds safe operating limit,critical,Bob Martinez
+PRESS_LOW,Pressure below minimum operating level,warning,Bob Martinez
+VIBRATION,Abnormal vibration detected,warning,Carol Singh
+MOTOR_FAULT,Motor drive fault — check inverter,critical,Dave Kim
+LOW_OIL,Oil level low — lubrication required,warning,Carol Singh
+ESTOP,Emergency stop activated,critical,Supervisor
+COMM_LOSS,PLC communication timeout,warning,Dave Kim
+DOOR_OPEN,Safety door open during operation,critical,Supervisor
+OVERLOAD,Motor current overload,critical,Dave Kim
+TEMP_SENSOR_FAIL,Temperature sensor offline,info,Alice Chen

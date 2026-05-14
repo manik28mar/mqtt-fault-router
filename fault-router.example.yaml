@@ -1,0 +1,31 @@
+# mqtt-fault-router configuration example
+# Copy to fault-router.yaml (current working directory)
+# or set MQTT_FAULT_ROUTER_CONFIG=/path/to/this/file
+
+broker:
+  url: "mqtt://localhost:1883"     # MQTT broker URL (overridden by MQTT_BROKER_URL env var)
+  topic: "factory/+/fault"         # Topic pattern; + matches a single level (machine ID)
+  # username: factory_user
+  # password: s3cr3t
+  # client_id: fault-router-01
+  reconnect_period: 5000           # ms between reconnect attempts
+
+# Slack Incoming Webhook (free tier supported)
+# Get your webhook URL from: https://api.slack.com/messaging/webhooks
+# slack:
+#   webhook_url: "YOUR_SLACK_WEBHOOK_URL_HERE"
+#   # channel: "#factory-alerts"   # optional override
+
+# Microsoft Teams Incoming Webhook (optional fallback)
+# Get your webhook URL from Teams channel → Connectors → Incoming Webhook
+# teams:
+#   webhook_url: "YOUR_TEAMS_WEBHOOK_URL_HERE"
+
+# SQLite database path (node cache + fault log)
+# db: ~/.local/share/mqtt-fault-router/faults.db
+
+# Path to fault codes CSV used by `mqtt-fault-router seed --file <path>`
+# fault_codes_csv: ./fault_codes.csv
+
+# Suppress duplicate (machine_id, fault_code) alerts within this window (seconds)
+dedup_window_sec: 300

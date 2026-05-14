@@ -1,0 +1,58 @@
+{
+  "name": "mqtt-fault-router",
+  "version": "0.1.0",
+  "description": "MQTT machine fault router — enriches PLC fault events and routes alerts to Slack or Microsoft Teams",
+  "type": "module",
+  "bin": {
+    "mqtt-fault-router": "bin/mqtt-fault-router.js"
+  },
+  "main": "src/index.js",
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node bin/mqtt-fault-router.js",
+    "seed": "node bin/mqtt-fault-router.js seed",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "mqtt": "^5.10.3",
+    "better-sqlite3": "^11.10.0",
+    "axios": "^1.9.0",
+    "js-yaml": "^4.1.0",
+    "chalk": "^5.4.1",
+    "commander": "^13.1.0",
+    "csv-parse": "^5.6.0"
+  },
+  "devDependencies": {
+    "vitest": "^3.1.4"
+  },
+  "keywords": [
+    "mqtt",
+    "iiot",
+    "manufacturing",
+    "plc",
+    "scada",
+    "fault-detection",
+    "slack",
+    "teams",
+    "alerts"
+  ],
+  "license": "MIT",
+  "author": "Manik Dahiya <manik28mar@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/manik28mar/mqtt-fault-router"
+  },
+  "bugs": {
+    "url": "https://github.com/manik28mar/mqtt-fault-router/issues"
+  },
+  "homepage": "https://github.com/manik28mar/mqtt-fault-router"
+}
